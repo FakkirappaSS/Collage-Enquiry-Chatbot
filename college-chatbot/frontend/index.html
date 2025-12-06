@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KLEIT College Chatbot</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Login/Register Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="loginForm" class="auth-form">
+                <h2><i class="fas fa-sign-in-alt"></i> Login</h2>
+                <form id="loginFormElement">
+                    <input type="text" id="loginUsername" placeholder="Username" required>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                </form>
+                <p>Don't have an account? <a href="#" onclick="showRegister()">Register</a></p>
+            </div>
+            <div id="registerForm" class="auth-form" style="display: none;">
+                <h2><i class="fas fa-user-plus"></i> Register</h2>
+                <form id="registerFormElement">
+                    <input type="text" id="regUsername" placeholder="Username" required>
+                    <input type="email" id="regEmail" placeholder="Email" required>
+                    <input type="password" id="regPassword" placeholder="Password" required>
+                    <input type="hidden" id="regRole" value="student">
+                    <button type="submit">Register</button>
+                </form>
+                <p>Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Header -->
+        <header class="header glass-card fade-in">
+            <div class="header-content">
+                <div class="logo-section" id="collegeLogo">
+                    <img src="images/kleit-logo.webp" alt="KLE IT Hubballi" class="college-logo" onerror="this.src='images/kleit-logo.png'">
+                    <h1 class="gradient-text"><i class="fas fa-robot"></i> KLEIT College Chatbot</h1>
+                </div>
+                <div class="user-info" id="userInfo" style="display: none;">
+                    <div class="notification-container">
+                        <button id="notifBtn" class="icon-btn" title="Notifications" onclick="toggleNotifications()">
+                            <i class="fas fa-bell"></i>
+                            <span id="notificationBadge" class="notification-badge hidden">0</span>
+                        </button>
+                    </div>
+                    <button id="themeToggle" class="icon-btn" title="Toggle Theme" onclick="toggleTheme()">
+                        <i class="fas fa-moon" id="themeIcon"></i>
+                    </button>
+                    <span id="username" class="username-link" title="View profile"></span>
+                    <button onclick="openProfileModal()" class="outline-btn"><i class="fas fa-user"></i> Profile</button>
+                    <button onclick="logout()" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+                <button id="loginBtn" onclick="showAuthModal()" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-tabs glass-card slide-up" id="navTabs" style="display: none;">
+            <button class="tab-btn active bounce-in" onclick="showTab('chat')">
+                <i class="fas fa-comments"></i> Chat
+            </button>
+            <button class="tab-btn bounce-in" onclick="showTab('faqs')">
+                <i class="fas fa-question-circle"></i> FAQs
+            </button>
+            <button class="tab-btn bounce-in" onclick="showTab('student')">
+                <i class="fas fa-user-graduate"></i> Student
+            </button>
+            <button class="tab-btn admin-only bounce-in" onclick="showTab('admin')" style="display: none;">
+                <i class="fas fa-cog"></i> Admin
+            </button>
+        </nav>
+
+        <!-- Chat Tab -->
+        <div id="chatTab" class="tab-content active">
+    <div class="chat-container glass-card fade-in">
+                <div class="chat-header">
+                    <h3><i class="fas fa-comments"></i> Chat with KLEIT Bot</h3>
+                    <div class="chat-status" id="chatStatus">Connected</div>
+                </div>
+        <div id="messages" class="messages"></div>
+        <div class="input-area">
+                    <input type="text" id="userInput" placeholder="Ask me anything about KLEIT...">
+                    <button onclick="sendMessage()" id="sendBtn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQs Tab -->
+        <div id="faqsTab" class="tab-content">
+            <div class="faqs-container glass-card fade-in">
+                <div class="faqs-header">
+                    <h3><i class="fas fa-question-circle"></i> Frequently Asked Questions</h3>
+                    <div class="faq-controls">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="faqSearch" placeholder="Search FAQs..." onkeyup="searchFAQs()">
+                        </div>
+                        <select id="faqCategory" onchange="loadFAQs()">
+                            <option value="all">All Categories</option>
+                            <option value="admissions">Admissions</option>
+                            <option value="academics">Academics</option>
+                            <option value="financial">Financial</option>
+                            <option value="facilities">Facilities</option>
+                            <option value="policies">Policies</option>
+                            <option value="general">General</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="faqList" class="faq-list"></div>
+                <div id="addFaqForm" class="add-faq-form admin-only" style="display: none;">
+                    <h4>Add New FAQ</h4>
+                    <form id="newFaqForm">
+                        <input type="text" id="newFaqQuestion" placeholder="Question" required>
+                        <textarea id="newFaqAnswer" placeholder="Answer" required></textarea>
+                        <select id="newFaqCategory" required>
+                            <option value="general">General</option>
+                            <option value="admissions">Admissions</option>
+                            <option value="academics">Academics</option>
+                            <option value="financial">Financial</option>
+                            <option value="facilities">Facilities</option>
+                            <option value="policies">Policies</option>
+                        </select>
+                        <button type="submit">Add FAQ</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student Tab -->
+        <div id="studentTab" class="tab-content">
+            <div class="student-container">
+                <div class="student-header">
+                    <h3><i class="fas fa-user-graduate"></i> Student Dashboard</h3>
+                </div>
+                <div class="student-card-grid">
+                    <div class="student-card">
+                        <h4><i class="fas fa-book"></i> Available Courses</h4>
+                        <div id="coursesList"></div>
+                    </div>
+                    <br>
+                    <div class="student-card">
+                        <h4><i class="fas fa-clipboard-check"></i> Registered Courses</h4>
+                        <div id="registeredCoursesList"></div>
+                    </div>
+                    <br>
+                    <div class="student-card">
+                        <h4><i class="fas fa-graduation-cap"></i> Grades</h4>
+                        <div id="gradesList"></div>
+                    </div>
+                    <br>
+                
+                    <div class="student-card">
+                        <h4><i class="fas fa-calendar-check"></i> Attendance</h4>
+                        <div id="attendanceList"></div>
+                    </div>
+                    <br>
+                    <div class="student-card">
+                        <h4><i class="fas fa-file-alt"></i> Documents</h4>
+                        <div id="documentsList"></div>
+                    </div>
+                    <div class="student-card">
+                        <h4><i class="fas fa-highlighter"></i> Notes Summarizer</h4>
+                        <div id="notesSummarizer">
+                            <textarea id="notesInput" rows="6" placeholder="Paste notes or long text here..."></textarea>
+                            <div style="margin-top:8px; display:flex; gap:8px; align-items:center;">
+                                <select id="summaryLength" class="prompt-chip" style="padding:6px 10px;">
+                                    <option value="short">Short</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="long">Long</option>
+                                </select>
+                                <button class="admin-btn" onclick="summarizeNotes()"><i class="fas fa-magic"></i> Summarize</button>
+                                <label class="prompt-chip" style="cursor:pointer;">
+                                    <i class="fas fa-file-pdf"></i> PDF (soon)
+                                    <input type="file" id="notesPdf" accept="application/pdf" style="display:none;" onchange="notesPdfSelected()">
+                                </label>
+                            </div>
+                        </div>
+                        <div id="summaryOutput" style="margin-top:10px;"></div>
+                    </div>
+                    <div class="student-card">
+                        <h4><i class="fas fa-check-circle"></i> Tasks & Deadlines</h4>
+                        <div id="tasksPanel">
+                            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                                <input id="taskTitle" placeholder="Task title" style="flex:1; min-width:220px; padding:6px 8px; border:1px solid #ddd; border-radius:8px;">
+                                <input id="taskDue" type="datetime-local">
+                                <button class="admin-btn" onclick="addTaskFromUI()"><i class="fas fa-plus"></i> Add</button>
+                            </div>
+                            <div id="tasksList" style="margin-top:10px;"></div>
+                        </div>
+                    </div>
+                    <div class="student-card">
+                        <h4><i class="fas fa-brain"></i> AI Study Planner</h4>
+                        <div id="studyPlanner">
+                            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
+                                <div>
+                                    <label>Exam Date</label>
+                                    <input type="date" id="studyExamDate">
+                                </div>
+                                <div>
+                                    <label>Daily Study Hours</label>
+                                    <input type="number" id="studyHoursPerDay" min="1" max="16" value="3">
+                                </div>
+                            </div>
+                            <label>Subjects (one per line, optionally with weight like: DSA:2)</label>
+                            <textarea id="studySubjects" rows="4" placeholder="e.g.\nDSA:2\nDBMS:1\nOS\nMaths:1.5"></textarea>
+                            <div style="margin-top:8px; display:flex; gap:8px;">
+                                <button class="admin-btn" onclick="generateStudyPlan()"><i class="fas fa-magic"></i> Generate Plan</button>
+                                <button class="admin-btn" id="studyPlanExportBtn" onclick="exportStudyPlanCSV()" disabled><i class="fas fa-file-csv"></i> Export CSV</button>
+                            </div>
+                        </div>
+                        <div id="studyPlanList" style="margin-top:10px;"></div>
+                    </div>
+                    <div class="student-card">
+                        <h4><i class="fas fa-calendar-alt"></i> Events</h4>
+                        <div id="eventsList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Tab -->
+        <div id="adminTab" class="tab-content">
+            <div class="admin-container">
+                <div class="admin-header">
+                    <h3><i class="fas fa-cog"></i> Admin Dashboard</h3>
+                </div>
+                <!-- Send Notification Card -->
+                <div class="admin-card">
+                    <h3><i class="fas fa-bell"></i> Send Notification</h3>
+                    <form id="notificationForm" class="admin-form">
+                        <div class="form-group">
+                            <label for="notificationUsername">Username or User ID:</label>
+                            <input type="text" id="notificationUsername" name="username" placeholder="Enter username or user ID" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="notificationTitle">Title:</label>
+                            <input type="text" id="notificationTitle" name="title" placeholder="Notification title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="notificationMessage">Message:</label>
+                            <textarea id="notificationMessage" name="message" placeholder="Notification message" rows="3" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="notificationType">Type:</label>
+                            <select id="notificationType" name="type">
+                                <option value="info">Info</option>
+                                <option value="success">Success</option>
+                                <option value="warning">Warning</option>
+                                <option value="error">Error</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Send Notification
+                        </button>
+                    </form>
+                </div>
+                <!-- Course Management Section -->
+                <div class="admin-section admin-card">
+                    <div class="admin-section-header">
+                        <h4><i class="fas fa-book"></i> Course Management</h4>
+                        <button id="addCourseBtn" class="admin-btn"><i class="fas fa-plus"></i> Add Course</button>
+                    </div>
+                    <div id="coursesAdminTable"></div>
+                </div>
+                <!-- Modal for Add/Edit Course -->
+                <div id="courseModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close" id="closeCourseModal">&times;</span>
+                        <h3 id="courseModalTitle">Add Course</h3>
+                        <form id="courseForm">
+                            <input type="hidden" id="courseId">
+                            <label>Course Code</label>
+                            <input type="text" id="courseCode" required>
+                            <label>Course Name</label>
+                            <input type="text" id="courseName" required>
+                            <label>Description</label>
+                            <textarea id="courseDescription"></textarea>
+                            <label>Credits</label>
+                            <input type="number" id="courseCredits" min="1" max="10" value="3" required>
+                            <button type="submit" class="admin-btn"><i class="fas fa-save"></i> Save</button>
+                        </form>
+                    </div>
+                </div>
+                <!-- Analytics Section -->
+                <div class="analytics-section">
+                    <h4><i class="fas fa-chart-bar"></i> Analytics</h4>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalUsers">-</div>
+                            <div class="stat-label">Total Students</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalEnquiries">-</div>
+                            <div class="stat-label">Total Enquiries</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="pendingEnquiries">-</div>
+                            <div class="stat-label">Pending Enquiries</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalFAQs">-</div>
+                            <div class="stat-label">Total FAQs</div>
+                        </div>
+                    </div>
+                    <div class="charts-grid" style="margin-top:12px; display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
+                        <div class="admin-card" style="padding:12px;">
+                            <h5>Unanswered Topics (30 days)</h5>
+                            <ul id="qaInsights" style="max-height:220px; overflow:auto; margin:8px 0 0 16px;"></ul>
+                        </div>
+                        <div class="admin-card" style="padding:12px;">
+                            <h5>Traffic Last 24h</h5>
+                            <canvas id="trafficChart" height="160"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <!-- Enquiries Section -->
+                <div class="enquiries-section">
+                    <h4><i class="fas fa-inbox"></i> Recent Enquiries</h4>
+                    <div id="enquiriesList" class="enquiries-list"></div>
+                </div>
+                <!-- Grade Upload Section -->
+                <div class="admin-section admin-card">
+                    <div class="admin-section-header">
+                        <h4><i class="fas fa-graduation-cap"></i> Upload Grades</h4>
+                        <button id="addGradeBtn" class="admin-btn"><i class="fas fa-plus"></i> Add Grade</button>
+                    </div>
+                    <div id="gradesAdminTable"></div>
+                </div>
+                <!-- Modal for Add/Edit Grade -->
+                <div id="gradeModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close" id="closeGradeModal">&times;</span>
+                        <h3 id="gradeModalTitle">Add Grade</h3>
+                        <form id="gradeForm">
+                            <input type="hidden" id="gradeId">
+                            <label>Student Username</label>
+                            <input type="text" id="gradeStudent" required>
+                            <label>Course Code</label>
+                            <input type="text" id="gradeCourse" required>
+                            <label>Grade</label>
+                            <input type="text" id="gradeValue" required>
+                            <button type="submit" class="admin-btn"><i class="fas fa-save"></i> Save</button>
+                        </form>
+                    </div>
+                </div>
+                <!-- Attendance Upload Section -->
+                <div class="admin-section admin-card">
+                    <div class="admin-section-header">
+                        <h4><i class="fas fa-calendar-check"></i> Upload Attendance</h4>
+                        <button id="addAttendanceBtn" class="admin-btn"><i class="fas fa-plus"></i> Add Attendance</button>
+                    </div>
+                    <div id="attendanceAdminTable"></div>
+                </div>
+                <!-- Modal for Add/Edit Attendance -->
+                <div id="attendanceModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close" id="closeAttendanceModal">&times;</span>
+                        <h3 id="attendanceModalTitle">Add Attendance</h3>
+                        <form id="attendanceForm">
+                            <input type="hidden" id="attendanceId">
+                            <label>Student Username</label>
+                            <input type="text" id="attendanceStudent" required>
+                            <label>Course Code</label>
+                            <input type="text" id="attendanceCourse" required>
+                            <label>Date</label>
+                            <input type="date" id="attendanceDate" required>
+                            <label>Status</label>
+                            <select id="attendanceStatus">
+                                <option value="present">Present</option>
+                                <option value="absent">Absent</option>
+                                <option value="late">Late</option>
+                            </select>
+                            <button type="submit" class="admin-btn"><i class="fas fa-save"></i> Save</button>
+                        </form>
+                    </div>
+                </div>
+                <!-- Document Upload Section -->
+                <div class="admin-section admin-card">
+                    <div class="admin-section-header">
+                        <h4><i class="fas fa-file-alt"></i> Upload Document</h4>
+                        <button id="addDocumentBtn" class="admin-btn"><i class="fas fa-plus"></i> Add Document</button>
+                    </div>
+                    <div id="documentsAdminTable"></div>
+                </div>
+                <!-- Plagiarism Checker Section -->
+                <div class="admin-section admin-card">
+                    <div class="admin-section-header">
+                        <h4><i class="fas fa-search"></i> Plagiarism Checker</h4>
+                    </div>
+                    <div>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                            <input type="file" id="plagFile" accept=".txt,text/plain">
+                            <span>or</span>
+                            <textarea id="plagText" rows="3" placeholder="Paste text to check..." style="flex:1; min-width:260px;"></textarea>
+                            <button class="admin-btn" onclick="runPlagiarismCheck()"><i class="fas fa-play"></i> Check</button>
+                        </div>
+                        <div id="plagResults" style="margin-top:10px;"></div>
+                    </div>
+                </div>
+                <!-- Events Management Section -->
+                <div class="admin-section admin-card">
+                    <div class="admin-section-header">
+                        <h4><i class="fas fa-calendar-alt"></i> Events Management</h4>
+                        <button id="addEventBtn" class="admin-btn"><i class="fas fa-plus"></i> Add Event</button>
+                    </div>
+                    <div id="eventsAdminTable"></div>
+                </div>
+                <!-- Modal for Add Document -->
+                <div id="documentModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close" id="closeDocumentModal">&times;</span>
+                        <h3 id="documentModalTitle">Add Document</h3>
+                        <form id="documentForm">
+                            <label>Title</label>
+                            <input type="text" id="documentTitle" required>
+                            <label>Description</label>
+                            <textarea id="documentDescription"></textarea>
+                            <label>File</label>
+                            <input type="file" id="documentFile" required>
+                            <label>Public Access</label>
+                            <select id="documentPublic">
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                            <button type="submit" class="admin-btn"><i class="fas fa-upload"></i> Upload</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Modal for Add Event -->
+                <div id="eventModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close" id="closeEventModal">&times;</span>
+                        <h3 id="eventModalTitle">Add Event</h3>
+                        <form id="eventForm">
+                            <label>Title</label>
+                            <input type="text" id="eventTitle" required>
+                            <label>Description</label>
+                            <textarea id="eventDescription"></textarea>
+                            <label>Start Time</label>
+                            <input type="datetime-local" id="eventStart" required>
+                            <label>End Time</label>
+                            <input type="datetime-local" id="eventEnd">
+                            <label>Location</label>
+                            <input type="text" id="eventLocation">
+                            <button type="submit" class="admin-btn"><i class="fas fa-save"></i> Save</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Modal -->
+        <div id="profileModal" class="modal">
+            <div class="modal-content">
+                <span class="close" id="closeProfileModal">&times;</span>
+                <h3>Profile</h3>
+                <form id="profileForm">
+                    <label>Username</label>
+                    <input type="text" id="profileUsername" required>
+                    <label>Email</label>
+                    <input type="email" id="profileEmail" required>
+                    <button type="submit" class="admin-btn"><i class="fas fa-save"></i> Update Profile</button>
+                </form>
+                <h3 class="mt-20">Change Password</h3>
+                <form id="passwordForm">
+                    <label>New Password</label>
+                    <input type="password" id="profilePassword" required>
+                    <button type="submit" class="admin-btn"><i class="fas fa-key"></i> Change Password</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- College Info Modal -->
+    <div id="collegeInfoModal" class="college-info-modal">
+        <div class="college-info-content">
+            <span class="college-info-close" onclick="closeCollegeInfo()">&times;</span>
+            
+            <!-- Header Section -->
+            <div class="college-info-header">
+                <h2>🏛️ KLE Institute of Technology, Hubballi</h2>
+                <p class="college-tagline">Empowering Students with Quality Education and Innovation</p>
+                <div class="college-badges">
+                    <span class="badge">NAAC 'A' Grade</span>
+                    <span class="badge">NBA Accredited</span>
+                    <span class="badge">Est. 2008</span>
+                </div>
+            </div>
+            
+            <!-- Quick Info Section -->
+            <div class="college-quick-info">
+                <div class="info-card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h4>Academic Excellence</h4>
+                    <p>6 Engineering Departments</p>
+                    <p>720 Students per year</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-briefcase"></i>
+                    <h4>Placement Success</h4>
+                    <p>85% Placement Rate</p>
+                    <p>Avg: 6.5 LPA | Max: 18 LPA</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h4>Location</h4>
+                    <p>Gokul Road, Hubballi</p>
+                    <p>Karnataka 580030</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-phone"></i>
+                    <h4>Contact</h4>
+                    <p>+91-836-2378222</p>
+                    <p>info@kleit.ac.in</p>
+                </div>
+            </div>
+            
+            <!-- Campus Photos Section -->
+            <div class="college-section">
+                <h3>📸 Campus Gallery</h3>
+                <div class="college-photos">
+                    <div class="college-photo">
+                        <img src="images/kleit-campus.jpg" alt="KLE IT Campus" onerror="this.src='https://via.placeholder.com/400x200/667eea/ffffff?text=KLE+IT+Campus'">
+                        <div class="college-photo-caption">🏛️ Main Campus Building</div>
+                    </div>
+                    <div class="college-photo">
+                        <img src="images/kleit-library.png" alt="KLE IT Library" onerror="this.src='https://via.placeholder.com/400x200/764ba2/ffffff?text=KLE+IT+Library'">
+                        <div class="college-photo-caption">📚 Central Library</div>
+                    </div>
+                    <div class="college-photo">
+                        <img src="images/kleit-lab.png" alt="KLE IT Computer Lab" onerror="this.src='https://via.placeholder.com/400x200/667eea/ffffff?text=KLE+IT+Computer+Lab'">
+                        <div class="college-photo-caption">💻 Computer Laboratory</div>
+                    </div>
+                    <div class="college-photo">
+                        <img src="images/kleit-sports.png" alt="KLE IT Sports Ground" onerror="this.src='https://via.placeholder.com/400x200/764ba2/ffffff?text=KLE+IT+Sports+Ground'">
+                        <div class="college-photo-caption">⚽ Sports Ground</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Campus Map Section -->
+            <div class="college-section">
+                <h3>🗺️ Campus Map</h3>
+                <div class="campus-map-container">
+                    <img src="images/kleit-campus-map.png" alt="KLE IT Campus Map" class="campus-map-image" onerror="this.src='https://via.placeholder.com/800x600/f8f9fa/666666?text=Campus+Map+Not+Available'">
+                    <div class="map-overlay">
+                        <!-- button class="map-btn" onclick="openGoogleMaps()">
+                            <i class="fas fa-external-link-alt"></i> Open in Google Maps-->
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Academic Programs Section -->
+            <div class="college-section">
+                <h3>🎓 Academic Programs</h3>
+                <div class="programs-grid">
+                    <div class="program-card">
+                        <h4>Computer Science & Engineering</h4>
+                        <p>4-year B.Tech program with focus on software development and computer systems</p>
+                    </div>
+                    <div class="program-card">
+                        <h4>Information Science & Engineering</h4>
+                        <p>Comprehensive program covering information systems and data management</p>
+                    </div>
+                    <div class="program-card">
+                        <h4>Electronics & Communication</h4>
+                        <p>Advanced electronics, communication systems, and signal processing</p>
+                    </div>
+                    <div class="program-card">
+                        <h4>Mechanical Engineering</h4>
+                        <p>Design, manufacturing, and mechanical systems engineering</p>
+                    </div>
+                    <div class="program-card">
+                        <h4>Civil Engineering</h4>
+                        <p>Infrastructure development, structural design, and construction management</p>
+                    </div>
+                    <div class="program-card">
+                        <h4>AI & Machine Learning</h4>
+                        <p>Cutting-edge artificial intelligence and machine learning technologies</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Facilities Section -->
+            <div class="college-section">
+                <h3>🏢 Campus Facilities</h3>
+                <div class="facilities-grid">
+                    <div class="facility-category">
+                        <h4><i class="fas fa-book"></i> Library</h4>
+                        <ul>
+                            <li>50,000+ books and journals</li>
+                            <li>Digital resources (IEEE, Springer)</li>
+                            <li>8:00 AM - 8:00 PM access</li>
+                        </ul>
+                    </div>
+                    <div class="facility-category">
+                        <h4><i class="fas fa-flask"></i> Laboratories</h4>
+                        <ul>
+                            <li>7 specialized computer labs</li>
+                            <li>AI/ML and IoT labs</li>
+                            <li>Cloud computing facilities</li>
+                        </ul>
+                    </div>
+                    <div class="facility-category">
+                        <h4><i class="fas fa-futbol"></i> Sports</h4>
+                        <ul>
+                            <li>Cricket and football grounds</li>
+                            <li>Basketball and volleyball courts</li>
+                            <li>Indoor games room</li>
+                        </ul>
+                    </div>
+                    <div class="facility-category">
+                        <h4><i class="fas fa-wifi"></i> Infrastructure</h4>
+                        <ul>
+                            <li>WiFi enabled campus</li>
+                            <li>24/7 security</li>
+                            <li>Medical facility</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact & Location Section -->
+            <div class="college-section">
+                <h3>📍 Location & Contact</h3>
+                <div class="contact-info">
+                    <div class="contact-details">
+                        <h4><i class="fas fa-map-marker-alt"></i> Address</h4>
+                        <p>KLE Institute of Technology<br>
+                        Gokul Road, Hubballi<br>
+                        Karnataka 580030, India</p>
+                    </div>
+                    <div class="contact-details">
+                        <h4><i class="fas fa-phone"></i> Contact</h4>
+                        <p><strong>Phone:</strong> +91-836-2378222<br>
+                        <strong>Email:</strong> info@kleit.ac.in<br>
+                        <strong>Admission:</strong> admission@kleit.ac.in</p>
+                    </div>
+                    <div class="contact-details">
+                        <h4><i class="fas fa-globe"></i> Online</h4>
+                        <p><strong>Website:</strong> <a href="https://kleit.ac.in" target="_blank">kleit.ac.in</a><br>
+                        <strong>Admission:</strong> KCET through KEA<br>
+                        <strong>Affiliation:</strong> VTU, Belagavi</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer Section -->
+            <div class="college-info-footer">
+                <div class="footer-actions">
+                    <button class="action-btn" onclick="openCollegeWebsite()">
+                        <i class="fas fa-external-link-alt"></i> Visit Website
+                    </button>
+                    <button class="action-btn" onclick="openGoogleMaps()">
+                        <i class="fas fa-map-marked-alt"></i> Get Directions
+                    </button>
+                    <button class="action-btn" onclick="copyContactInfo()">
+                        <i class="fas fa-copy"></i> Copy Contact Info
+                    </button>
+                    <button class="action-btn" onclick="openAdmissions()">
+                        <i class="fas fa-user-graduate"></i> Apply Now
+                    </button>
+                    <button class="action-btn" onclick="callCollege()">
+                        <i class="fas fa-phone"></i> Call
+                    </button>
+                    <button class="action-btn" onclick="emailAdmissions()">
+                        <i class="fas fa-envelope"></i> Email Admissions
+                    </button>
+                </div>
+                <p class="footer-note">For admission queries, please contact the admission office or visit our website for detailed information.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Panel (Portal) -->
+    <div id="notifPanel" class="notification-dropdown hidden"></div>
+
+    <link rel="manifest" href="manifest.json">
+    <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+{
+  "name": "KLE Institute of Technology",
+  "full_name": "KLE Institute of Technology, Hubballi",
+  "established": "2008",
+  "affiliation": "Visvesvaraya Technological University (VTU)",
+  "accreditation": "NAAC 'A' Grade, NBA Accredited",
+  "location": {
+    "address": "KLE Institute of Technology, Gokul Road, Hubballi, Karnataka 580030",
+    "city": "Hubballi",
+    "state": "Karnataka",
+    "pincode": "580030",
+    "country": "India"
+  },
+  "contact": {
+    "phone": "+91-836-2378222",
+    "email": "info@kleit.ac.in",
+    "website": "https://kleit.ac.in",
+    "admission_email": "admission@kleit.ac.in"
+  },
+  "academics": {
+    "departments": [
+      "Computer Science & Engineering",
+      "Information Science & Engineering",
+      "Electronics & Communication Engineering",
+      "Mechanical Engineering",
+      "Civil Engineering",
+      "Artificial Intelligence & Machine Learning"
+    ],
+    "programs": {
+      "btech": "4-year B.Tech programs",
+      "mtech": "2-year M.Tech programs",
+      "phd": "Ph.D. programs"
+    },
+    "intake_capacity": "720 students per year"
+  },
+  "facilities": {
+    "library": {
+      "name": "Central Library",
+      "books": "50,000+ books",
+      "journals": "100+ national & international journals",
+      "digital_resources": "IEEE, Springer, Elsevier access",
+      "timing": "8:00 AM - 8:00 PM"
+    },
+    "labs": [
+      "Computer Programming Lab",
+      "Database Management Lab",
+      "Computer Networks Lab",
+      "Software Engineering Lab",
+      "AI/ML Lab",
+      "IoT Lab",
+      "Cloud Computing Lab"
+    ],
+    "sports": [
+      "Cricket Ground",
+      "Football Ground",
+      "Basketball Court",
+      "Volleyball Court",
+      "Indoor Games Room"
+    ],
+    "other": [
+      "WiFi Campus",
+      "24/7 Security",
+      "Medical Facility",
+      "Canteen & Cafeteria",
+      "Transportation",
+      "Hostel Accommodation"
+    ]
+  },
+  "achievements": [
+    "NAAC 'A' Grade Accreditation",
+    "NBA Accredited Programs",
+    "VTU Best Engineering College Award",
+    "Excellent Placement Record",
+    "Industry Collaborations",
+    "Research Publications"
+  ],
+  "placement": {
+    "average_package": "6.5 LPA",
+    "highest_package": "18 LPA",
+    "placement_rate": "85%",
+    "companies": [
+      "TCS",
+      "Infosys",
+      "Wipro",
+      "Cognizant",
+      "Accenture",
+      "IBM",
+      "Amazon",
+      "Microsoft",
+      "Google",
+      "Oracle"
+    ]
+  },
+  "admission": {
+    "entrance_exam": "KCET (Karnataka Common Entrance Test)",
+    "eligibility": "10+2 with PCM (Physics, Chemistry, Mathematics)",
+    "application_mode": "Online through KEA",
+    "counseling": "Centralized counseling by KEA"
+  },
+  "fees": {
+    "btech_govt_quota": "₹45,000 per year",
+    "btech_management_quota": "₹1,25,000 per year",
+    "hostel_fees": "₹60,000 per year (including food)",
+    "transport_fees": "₹25,000 per year"
+  }
+}

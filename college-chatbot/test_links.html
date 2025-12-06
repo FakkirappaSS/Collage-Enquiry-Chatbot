@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Link Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .chat-link {
+            color: #007bff !important;
+            text-decoration: underline !important;
+            word-break: break-all;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        .chat-link:hover {
+            color: #0056b3 !important;
+            text-decoration: none !important;
+        }
+        .bot-msg {
+            background: #e9ecef;
+            color: #333;
+            padding: 12px 16px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            max-width: 80%;
+        }
+        .user-msg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            max-width: 80%;
+            margin-left: auto;
+            text-align: right;
+        }
+        .user-msg .chat-link {
+            color: #ffffff !important;
+            text-decoration: underline !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Link Functionality Test</h1>
+        
+        <h3>Test 1: Bot Message with Links</h3>
+        <div class="bot-msg" id="botMessage">
+            <!-- This will be populated by JavaScript -->
+        </div>
+        
+        <h3>Test 2: User Message with Links</h3>
+        <div class="user-msg" id="userMessage">
+            <!-- This will be populated by JavaScript -->
+        </div>
+        
+        <h3>Test 3: FAQ Answer with Links</h3>
+        <div class="faq-answer" id="faqAnswer">
+            <!-- This will be populated by JavaScript -->
+        </div>
+        
+        <h3>Test 4: Direct Links</h3>
+        <p>Payment link: <a href="https://www.onlinesbi.sbi/sbicollect/icollecthome.htm?corpID=796913" target="_blank" class="chat-link">https://www.onlinesbi.sbi/sbicollect/icollecthome.htm?corpID=796913</a></p>
+        <p>Website: <a href="https://kleit.ac.in/" target="_blank" class="chat-link">https://kleit.ac.in/</a></p>
+    </div>
+
+    <script>
+        // Test the link conversion function
+        function convertLinks(text) {
+            return text.replace(
+                /(https?:\/\/[^\s]+)/g, 
+                '<a href="$1" target="_blank" class="chat-link">$1</a>'
+            );
+        }
+        
+        // Test messages
+        const botText = "The payment link for KLE IT is: https://www.onlinesbi.sbi/sbicollect/icollecthome.htm?corpID=796913. You can also visit our website at https://kleit.ac.in/ for more information.";
+        const userText = "I need the payment link: https://www.onlinesbi.sbi/sbicollect/icollecthome.htm?corpID=796913";
+        const faqText = "To pay fees online, visit: https://www.onlinesbi.sbi/sbicollect/icollecthome.htm?corpID=796913. For more details, check: https://kleit.ac.in/";
+        
+        // Apply link conversion
+        document.getElementById('botMessage').innerHTML = convertLinks(botText);
+        document.getElementById('userMessage').innerHTML = convertLinks(userText);
+        document.getElementById('faqAnswer').innerHTML = convertLinks(faqText);
+        
+        console.log('Link test page loaded. Check if links are clickable.');
+    </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "total_faqs": 27,
+  "categories": {
+    "academics": 4,
+    "admissions": 4,
+    "placements": 4,
+    "facilities": 4,
+    "student_life": 3,
+    "contact": 3,
+    "fees": 3,
+    "research": 2
+  },
+  "training_summary": {
+    "academic_queries": 4,
+    "admission_queries": 4,
+    "placement_queries": 4,
+    "facility_queries": 4,
+    "payment_queries": 3,
+    "contact_queries": 3,
+    "student_life_queries": 3,
+    "research_queries": 2
+  },
+  "coverage_areas": [
+    "Academic Programs & Courses",
+    "Admissions & Eligibility",
+    "Placements & Career",
+    "Campus Facilities",
+    "Student Life & Activities",
+    "Contact & Location",
+    "Payment & Fees",
+    "Research & Innovation"
+  ],
+  "website_integration": {
+    "payment_link": "https://www.onlinesbi.sbi/sbicollect/icollecthome.htm?corpID=796913",
+    "main_website": "https://kleit.ac.in/",
+    "admissions_page": "https://kleit.ac.in/admissions/",
+    "placements_page": "https://kleit.ac.in/placements/",
+    "facilities_page": "https://kleit.ac.in/facilities/",
+    "contact_page": "https://kleit.ac.in/contact/"
+  }
+}

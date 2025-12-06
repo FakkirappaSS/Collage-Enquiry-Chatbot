@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KLEIT ChatBot – Project Brief</title>
+  <style>
+    body { font-family: Inter, Segoe UI, Roboto, Arial, sans-serif; line-height: 1.6; margin: 40px; color: #1f2937; }
+    h1, h2, h3 { color: #0f172a; margin-top: 24px; }
+    h1 { font-size: 28px; }
+    h2 { font-size: 22px; border-bottom: 2px solid #e5e7eb; padding-bottom: 6px; }
+    code, pre { background: #f3f4f6; padding: 2px 6px; border-radius: 6px; }
+    .muted { color: #6b7280; }
+    ul { margin: 8px 0 16px 20px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; }
+    .footer { margin-top: 40px; font-size: 12px; color: #6b7280; }
+    @media print { body { margin: 16mm; } a { color: #111827; } }
+  </style>
+</head>
+<body>
+  <h1>KLEIT ChatBot – Major Project</h1>
+  <p class="muted">A modern single-page web app that centralizes student help, FAQs, and admin workflows for KLE Institute of Technology.</p>
+
+  <h2>1) Problem Statement</h2>
+  <p>Information is scattered across sites and notices. Students and staff need a unified, responsive interface for quick answers and academic workflows.</p>
+
+  <h2>2) Objectives</h2>
+  <ul>
+    <li>Instant assistance via chat and curated FAQs</li>
+    <li>Student dashboards for courses, grades, attendance, documents, events</li>
+    <li>Admin tools for notifications and content management</li>
+    <li>Responsive, accessible UI with comprehensive dark mode</li>
+  </ul>
+
+  <h2>3) System Overview</h2>
+  <ul>
+    <li>Frontend SPA (HTML/CSS/JS)</li>
+    <li>Fetch API for CRUD; optional Socket.IO for real-time events</li>
+    <li>CSS variables for theming; dark mode with <code>[data-theme="dark"]</code></li>
+    <li>Notification dropdown rendered as a portal to avoid clipping</li>
+  </ul>
+
+  <h2>4) Features</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Student-Facing</h3>
+      <ul>
+        <li>Chat with typing indicator, link parsing</li>
+        <li>FAQs: search and category filters</li>
+        <li>Dashboard: courses, registrations, grades, attendance, docs, events</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Admin-Facing</h3>
+      <ul>
+        <li>Send notifications (real-time capable)</li>
+        <li>Manage courses, grades, attendance, events, documents</li>
+        <li>Analytics cards and CRUD modals</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>5) Architecture</h2>
+  <ul>
+    <li>UI: <code>frontend/index.html</code>, <code>style.css</code>, <code>app.js</code></li>
+    <li>Optional backend (REST + Socket.IO)</li>
+    <li>DB: MySQL/PostgreSQL</li>
+  </ul>
+  <p>Flow: UI → Fetch/Socket → API → DB → Socket broadcast → UI updates</p>
+
+  <h2>6) Tech Stack</h2>
+  <ul>
+    <li>HTML5, CSS3, JavaScript (ES6)</li>
+    <li>Font Awesome (icons), Socket.IO client (optional)</li>
+  </ul>
+
+  <h2>7) Setup & Demo</h2>
+  <ul>
+    <li>Open <code>frontend/index.html</code> in the browser (or run <code>python -m http.server 8080</code> inside <code>frontend/</code>).</li>
+    <li>Toggle theme, Login/Register, explore Chat/FAQs/Student/Admin.</li>
+    <li>Notifications dropdown demonstrates portal rendering and outside-click close.</li>
+  </ul>
+
+  <h2>8) Backend Integration</h2>
+  <p>Update endpoints in <code>app.js</code> to point to your API base URL. Typical resources: Auth, FAQs, Courses, Registrations, Grades, Attendance, Documents, Events, Notifications.</p>
+
+  <h2>9) UX Decisions</h2>
+  <ul>
+    <li>Dropdown portal to solve stacking/overflow problems</li>
+    <li>Borderless dark mode with depth via blur and shadows</li>
+    <li>Accessible focus rings; smooth transitions</li>
+  </ul>
+
+  <h2>10) Security & Testing</h2>
+  <ul>
+    <li>HTTPS, JWT/HTTP-only cookies, role-based access</li>
+    <li>Validation/sanitization, rate limits for chat endpoints</li>
+    <li>Unit/integration tests; visual checks for dark/light and responsive behavior</li>
+  </ul>
+
+  <h2>11) Deployment</h2>
+  <p>Host as static assets (Vercel/Netlify/S3+CloudFront). Configure API/socket URLs as needed.</p>
+
+  <h2>12) Demo Script (5–7 min)</h2>
+  <ol>
+    <li>Theme toggle → Login</li>
+    <li>Chat a query (fees/library) → typing indicator + links</li>
+    <li>FAQs: search/filter; add FAQ as admin</li>
+    <li>Student dashboard: browse cards</li>
+    <li>Admin: send notification, add a course, show analytics</li>
+    <li>Profile modal; responsive preview</li>
+  </ol>
+
+  <div class="footer">
+    Tip: Use the browser's Print → Save as PDF to export this document.
+  </div>
+</body>
+</html>

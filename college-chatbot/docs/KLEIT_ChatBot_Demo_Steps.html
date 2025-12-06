@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KLEIT ChatBot – Demo Steps</title>
+  <style>
+    body { font-family: Inter, Segoe UI, Roboto, Arial, sans-serif; line-height: 1.6; margin: 40px; color: #111827; }
+    h1 { font-size: 26px; margin-bottom: 4px; }
+    h2 { font-size: 18px; color: #374151; margin-top: 24px; }
+    .meta { color: #6b7280; margin-bottom: 16px; }
+    ol { margin-left: 20px; }
+    li { margin: 10px 0; }
+    .tip { background: #f3f4f6; border: 1px solid #e5e7eb; padding: 10px 12px; border-radius: 8px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card { border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px; }
+    @media print { body { margin: 16mm; } }
+  </style>
+</head>
+<body>
+  <h1>KLEIT ChatBot – Live Demo Steps</h1>
+  <div class="meta">Use this as a script during your presentation. Print → Save as PDF to export.</div>
+
+  <h2>Prep</h2>
+  <ol>
+    <li>Open <code>frontend/index.html</code> in Chrome (or serve via <code>python -m http.server 8080</code> inside <code>frontend/</code>).</li>
+    <li>Ensure backend (optional) is running if you plan to persist data.</li>
+  </ol>
+
+  <h2>1) Welcome & Theme</h2>
+  <ol>
+    <li>Show header: app title, bell (notifications), theme toggle, login.</li>
+    <li>Toggle light/dark. Mention persistence via <code>localStorage</code>.</li>
+  </ol>
+
+  <h2>2) Login / Register</h2>
+  <ol>
+    <li>Click Login → demonstrate Login and Register forms.</li>
+    <li>On success: username appears, tabs activate; Admin tab visible for admin role.</li>
+  </ol>
+
+  <h2>3) Notifications Dropdown</h2>
+  <ol>
+    <li>Click the bell → dropdown opens outside layout (portal‑mounted).</li>
+    <li>Click outside to close; mention real‑time readiness (Socket.IO).</li>
+  </ol>
+
+  <h2>4) Chat</h2>
+  <ol>
+    <li>Type a query (e.g., “fees”, “library hours”).</li>
+    <li>Show typing indicator → bot message with links. Note dark‑mode bubbles.</li>
+  </ol>
+
+  <h2>5) FAQs</h2>
+  <ol>
+    <li>Search “admission” in the search bar.</li>
+    <li>Filter by a category (e.g., Academics).</li>
+    <li>As admin, add a new FAQ and show it appears instantly.</li>
+  </ol>
+
+  <h2>6) Student Dashboard</h2>
+  <div class="two-col">
+    <div class="card">
+      <strong>Show</strong>
+      <ol>
+        <li>Available/Registered Courses</li>
+        <li>Grades & Attendance</li>
+        <li>Documents & Events</li>
+      </ol>
+    </div>
+    <div class="card">
+      <strong>Explain</strong>
+      <ol>
+        <li>Card hover states, progress accents, empty‑state messages</li>
+        <li>Ready hooks for CRUD once backend is connected</li>
+      </ol>
+    </div>
+  </div>
+
+  <h2>7) Admin Dashboard</h2>
+  <ol>
+    <li>Send a Notification → show it in the bell dropdown.</li>
+    <li>Add a Course (modal) → appears in the table.</li>
+    <li>Open Analytics → highlight glassmorphism and contrast.</li>
+  </ol>
+
+  <h2>8) Profile & Responsiveness</h2>
+  <ol>
+    <li>Open Profile modal → update a field (email/password).</li>
+    <li>Narrow window width → demonstrate responsive layout.</li>
+  </ol>
+
+  <h2>Closing Talking Points</h2>
+  <ul>
+    <li>Portal‑mounted dropdown solves overlap issues; consistent z‑indexing.</li>
+    <li>Borderless dark theme with accessible contrast and subtle shadows.</li>
+    <li>Socket.IO ready for real‑time; fetch‑based CRUD hooks in place.</li>
+  </ul>
+
+  <div class="tip">Export: Browser menu → Print → Destination: “Save as PDF”.
+  Optional: set Margins = Default, Background graphics = On for best look.</div>
+</body>
+</html>
